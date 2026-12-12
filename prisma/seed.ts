@@ -1,7 +1,6 @@
 import "dotenv/config";
 import { PrismaClient, Role } from "@prisma/client";
-import { Pool } from "pg";
-import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaNeon } from "@prisma/adapter-neon";
 import bcrypt from "bcryptjs";
 
 const connectionString = process.env.DATABASE_URL;
@@ -10,14 +9,13 @@ if (!connectionString) {
   throw new Error("DATABASE_URL is missing from your environment.");
 }
 
-const pool = new Pool({ connectionString });
-const adapter = new PrismaPg(pool);
+const adapter = new PrismaNeon({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
 async function main() {
   console.log("Starting MOOE database seeding (Users Only)...");
 
-  // await prisma.user.deleteMany(); 
+  // await prisma.user.deleteMany();
 
   const principalPassword = await bcrypt.hash("admin123", 10);
   const officerPassword = await bcrypt.hash("disbursing123", 10);
@@ -61,5 +59,4 @@ main()
   })
   .finally(async () => {
     await prisma.$disconnect();
-    await pool.end();
   });

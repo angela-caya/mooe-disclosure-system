@@ -46,3 +46,8 @@ next-env.d.ts
 # prisma
 *.db
 *.db-journal
+
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/AGENTS.md

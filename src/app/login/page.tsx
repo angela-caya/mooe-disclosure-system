@@ -4,6 +4,9 @@ import { signIn } from "next-auth/react"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 
+/**
+ * Renders the MOOE Portal sign-in form and handles credential authentication feedback.
+ */
 export default function LoginPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -24,13 +27,17 @@ export default function LoginPage() {
       })
 
       if (result?.error) {
-        setError("Invalid email or password. Please try again.")
+        setError(
+          result.error.includes("Account locked")
+            ? result.error
+            : "Invalid email or password. Please try again."
+        )
         setLoading(false)
       } else {
         router.push("/dashboard")
         router.refresh()
       }
-    } catch (err) {
+    } catch {
       setError("An unexpected error occurred. Please try again.")
       setLoading(false)
     }
@@ -54,7 +61,6 @@ export default function LoginPage() {
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4">
         <div className="bg-white py-8 px-6 shadow-sm border border-gray-200 rounded-2xl sm:px-10">
-          
           {error && (
             <div className="mb-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm font-medium">
               {error}
@@ -77,9 +83,7 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1">
-                Password
-              </label>
+              <label className="block text-sm font-semibold text-gray-700 mb-1">Password</label>
               <input
                 type="password"
                 required
@@ -93,24 +97,32 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-2.5 rounded-lg transition-colors shadow-sm disabled:opacity-50"
+              className="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-2.5 rounded-lg transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
             >
               {loading ? "Signing in..." : "Sign In to Portal"}
             </button>
           </form>
 
           <div className="mt-6 pt-6 border-t border-gray-100 text-center">
-            <a href="/" className="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors">
+            <a
+              href="/"
+              className="text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors"
+            >
               &larr; Return to Public Transparency Board
             </a>
           </div>
         </div>
 
-        {/* Test Accounts Guide for Panelists / Evaluation */}
         <div className="mt-6 bg-blue-50 border border-blue-100 rounded-xl p-4 text-xs text-blue-900 space-y-1">
-          <p className="font-bold uppercase tracking-wider mb-1">Quick Credentials (for Testing):</p>
-          <p><strong>Principal:</strong> admin@school.edu.ph / admin123</p>
-          <p><strong>Disbursing Officer:</strong> disbursing@school.edu.ph / disbursing123</p>
+          <p className="font-bold uppercase tracking-wider mb-1">
+            Quick Credentials (for Testing):
+          </p>
+          <p>
+            <strong>Principal:</strong> admin@school.edu.ph / admin123
+          </p>
+          <p>
+            <strong>Disbursing Officer:</strong> disbursing@school.edu.ph / disbursing123
+          </p>
         </div>
       </div>
     </div>

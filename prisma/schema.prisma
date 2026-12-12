@@ -122,6 +122,7 @@ model AIPBudgetLine {
   remarks            String?
   
   monthlyBudgetLines MonthlyBudgetLine[]
+  expenses           Expense[]
   
   createdAt          DateTime            @default(now())
   updatedAt          DateTime            @updatedAt
@@ -244,6 +245,11 @@ model Expense {
   
   createdAt   DateTime          @default(now())
   updatedAt   DateTime          @updatedAt
+
+  aipBudgetLineId String?
+  aipBudgetLine   AIPBudgetLine? @relation(fields: [aipBudgetLineId], references: [id], onDelete: SetNull)
+
+  @@index([aipBudgetLineId])
 }
 
 // Immutable ledger for tracking system activity
